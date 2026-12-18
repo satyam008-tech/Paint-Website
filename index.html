@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Easel – Draw & Paint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Easel</h1>
+    <div class="actions">
+      <button id="theme" title="Switch between light and dark">Dark mode</button>
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+      <button id="clear" title="Clear canvas">Clear</button>
+      <button id="import" title="Place an image on the canvas">Import image</button>
+      <input type="file" id="importFile" accept="image/*" hidden>
+      <button id="save" class="primary" title="Download as PNG">Save PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel">
+      <section>
+        <h2>Tools</h2>
+        <div class="tools" id="tools">
+          <button data-tool="brush" class="active" title="Brush (B)">Brush</button>
+          <button data-tool="eraser" title="Eraser (E)">Eraser</button>
+          <button data-tool="fill" title="Fill bucket (F)">Fill</button>
+          <button data-tool="line" title="Line (L)">Line</button>
+          <button data-tool="rect" title="Rectangle (R)">Rectangle</button>
+          <button data-tool="circle" title="Ellipse (O)">Ellipse</button>
+          <button data-tool="triangle" title="Triangle (T)">Triangle</button>
+          <button data-tool="spray" title="Spray paint (S)">Spray</button>
+          <button data-tool="picker" title="Pick colour from canvas (I)">Colour picker</button>
+          <button data-tool="pattern" title="Pattern brush (P)">Pattern brush</button>
+          <button data-tool="text" title="Add text (X)">Text</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Pattern shapes</h2>
+        <div class="patterns" id="patterns">
+          <button data-pattern="star" class="active" title="Stars">&#9733;</button>
+          <button data-pattern="heart" title="Hearts">&#9829;</button>
+          <button data-pattern="dot" title="Dots">&#9679;</button>
+          <button data-pattern="square" title="Squares">&#9632;</button>
+          <button data-pattern="diamond" title="Diamonds">&#9670;</button>
+          <button data-pattern="triangle" title="Triangles">&#9650;</button>
+          <button data-pattern="flower" title="Flowers">&#10047;</button>
+          <button data-pattern="sparkle" title="Sparkles">&#10022;</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Colour</h2>
+        <div class="color-row">
+          <input type="color" id="color" value="#1f3a5f" aria-label="Pick colour">
+          <span id="hex">#1f3a5f</span>
+        </div>
+        <div class="swatches" id="swatches"></div>
+        <label class="check rainbow"><input type="checkbox" id="rainbow"> Rainbow colours</label>
+      </section>
+
+      <section>
+        <h2>Brush</h2>
+        <label>Size <output id="sizeOut">8</output>
+          <input type="range" id="size" min="1" max="80" value="8">
+        </label>
+        <label>Opacity <output id="opacityOut">100</output>%
+          <input type="range" id="opacity" min="5" max="100" value="100">
+        </label>
+        <label>Text font
+          <select id="font">
+            <option value="sans-serif">Sans</option>
+            <option value="Georgia, serif">Serif</option>
+            <option value="'Courier New', monospace">Mono</option>
+            <option value="'Brush Script MT', cursive">Script</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="fillShape"> Fill shapes</label>
+        <label class="check"><input type="checkbox" id="mirror"> Mirror (symmetry)</label>
+        <label class="check"><input type="checkbox" id="grid"> Show grid</label>
+      </section>
+    </aside>
+
+    <div class="stage" id="stage">
+      <div class="canvas-wrap" id="wrap">
+        <canvas id="canvas"></canvas>
+        <div id="gridOverlay"></div>
+        <div id="axis"></div>
+        <div id="ring"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="status">
+    <span id="stTool">Brush</span>
+    <span id="stPos">0, 0</span>
+    <span id="stSize"></span>
+  </footer>
+
+  <script src="paint.js?v=5"></script>
+</body>
+</html>
